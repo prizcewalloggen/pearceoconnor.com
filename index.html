@@ -4,82 +4,124 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pearce O'Connor</title>
-<meta name="description" content="Pearce O'Connor — mechanical engineering student at Northeastern University. Projects in BIM automation, Revit modeling, and mechanical design.">
+<meta name="description" content="Pearce O'Connor, mechanical engineering student at Northeastern University. Mechanical design, BIM automation, and things built on the side.">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="js/viewer.js"></script>
 </head>
 <body>
+<div class="page">
 
-<header class="site">
-  <div class="wrap">
-    <a class="site-name" href="index.html">Pearce O'Connor</a>
-    <nav>
-      <a href="projects.html">Projects</a>
-      <a href="about.html">About</a>
-    </nav>
-  </div>
+<header class="site-head">
+  <a class="name" href="index.html">Pearce O'Connor</a>
+  <nav>
+    <a href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="resume.pdf">Resume</a>
+  </nav>
 </header>
 
-<div class="wrap">
+<section class="intro">
+  <p class="lede">Mechanical engineering student at Northeastern. I like work where the drawing and the real thing agree with each other.</p>
+  <div class="meta">
+    <span>Co-op, Fourth Power, Fall 2026</span>
+    <span>Graduating December 2027</span>
+    <span>Boston, MA</span>
+  </div>
+</section>
 
-<h1>Pearce O'Connor</h1>
-<p class="sub">Mechanical engineering student at Northeastern, class of 2027.</p>
+<section class="featured">
 
-<p>On my last co-op at T.G.&nbsp;Gallagher, a mechanical contractor, I built Revit and Plant&nbsp;3D automation &mdash; 13 custom C# workflows &mdash; and modeled MEP systems so they'd actually fit on site instead of colliding with it. I like work where the drawing and the real thing agree with each other.</p>
+  <figure class="wide-item">
+    <div class="viewer wide" data-model="models/rov.glb" data-angle="24">
+      <span class="viewer-status">Loading model</span>
+      <span class="viewer-hint">Drag to rotate. Click, then scroll to zoom.</span>
+      <div class="viewer-tools"><button data-action="reset">Reset</button><button data-action="full">Full screen</button></div>
+    </div>
+    <figcaption>
+      <span><span class="num">01</span>Underwater inspection ROV, senior capstone</span>
+      <a href="projects/rov-capstone.html">View project</a>
+    </figcaption>
+  </figure>
 
-<p>Before engineering school I ran pools &mdash; six summers as a lifeguard, the last few as head lifeguard and manager. It turns out watching pumps, heaters, and filtration equipment every day is a decent head start on understanding MEP systems.</p>
+  <figure>
+    <div class="viewer" data-model="models/air-handler.glb">
+      <span class="viewer-status">Loading model</span>
+      <span class="viewer-hint">Drag to rotate</span>
+      <div class="viewer-tools"><button data-action="reset">Reset</button><button data-action="full">Full screen</button></div>
+    </div>
+    <figcaption>
+      <span><span class="num">02</span>Air handler, Revit family</span>
+      <a href="projects/air-handler-modeling.html">View project</a>
+    </figcaption>
+  </figure>
 
-<h2>Selected work</h2>
+  <figure>
+    <div class="viewer" data-model="models/exhibit-arm.glb" data-angle="32">
+      <span class="viewer-status">Loading model</span>
+      <span class="viewer-hint">Drag to rotate</span>
+      <div class="viewer-tools"><button data-action="reset">Reset</button><button data-action="full">Full screen</button></div>
+    </div>
+    <figcaption>
+      <span><span class="num">03</span>Sustainable fishing exhibit</span>
+      <a href="projects/fishing-exhibit.html">View project</a>
+    </figcaption>
+  </figure>
 
-<ul class="work">
-  <li>
-    <a class="title" href="projects/air-handler-modeling.html">Air handler modeling</a>
-    <p>Built accurate 3D Revit families from 2D submittals so clashes got caught weeks before installation instead of during it.</p>
-  </li>
-  <li>
-    <a class="title" href="projects/plant-3d-catalog.html">Plant 3D specs &amp; catalogs</a>
-    <p>Custom refrigeration piping specs with our actual suppliers' parts, so designs matched what got installed. Became the team standard.</p>
-  </li>
-  <li>
-    <a class="title" href="projects/fishing-exhibit.html">Sustainable fishing exhibit</a>
-    <p>A robotic-arm museum exhibit for a Cornerstone design course. The servos kept burning out; visitors loved it anyway.</p>
-  </li>
-  <li>
-    <a class="title" href="projects/revit-automation.html">Revit &amp; Navisworks automation</a>
-    <p>C# plugins and workflows that took repetitive BIM tasks off people's plates.</p>
-  </li>
-</ul>
+</section>
 
-<p><a href="projects.html">All projects &rarr;</a></p>
+<section class="section">
+  <h2>Selected work</h2>
+  <ul class="work-list">
+    <li>
+      <a class="title" href="projects/rov-capstone.html">Underwater inspection ROV</a>
+      <span class="desc">A low-cost ROV for inspecting offshore wind turbine foundations.</span>
+      <span class="tag">Capstone</span>
+      <span class="year">2026&ndash;27</span>
+    </li>
+    <li>
+      <a class="title" href="projects/revit-automation.html">Revit &amp; Navisworks automation</a>
+      <span class="desc">13 C# workflows that turned repetitive BIM chores into a button press.</span>
+      <span class="tag">Co-op, T.G. Gallagher</span>
+      <span class="year">2025</span>
+    </li>
+    <li>
+      <a class="title" href="projects/air-handler-modeling.html">Air handler modeling</a>
+      <span class="desc">3D Revit families built from 2D submittals, so clashes showed up before install.</span>
+      <span class="tag">Co-op, T.G. Gallagher</span>
+      <span class="year">2025</span>
+    </li>
+    <li>
+      <a class="title" href="projects/plant-3d-catalog.html">Plant 3D specs &amp; catalogs</a>
+      <span class="desc">Refrigeration piping specs using the parts we actually bought. Became the team standard.</span>
+      <span class="tag">Co-op, T.G. Gallagher</span>
+      <span class="year">2025</span>
+    </li>
+    <li>
+      <a class="title" href="projects/symon-sign.html">Symon LED sign</a>
+      <span class="desc">Reverse-engineered a salvaged sign's undocumented protocol and wrote new display software.</span>
+      <span class="tag">Personal</span>
+      <span class="year">2026</span>
+    </li>
+    <li>
+      <a class="title" href="projects/fishing-exhibit.html">Sustainable fishing exhibit</a>
+      <span class="desc">A robotic-arm museum exhibit. The servos kept burning out; visitors loved it anyway.</span>
+      <span class="tag">Cornerstone course</span>
+      <span class="year"></span>
+    </li>
+  </ul>
+  <p class="label"><a href="projects.html">All projects &rarr;</a></p>
+</section>
 
-<hr>
-
-<h2>Experience</h2>
-
-<div class="job">
-  <div class="role">BIM Co-op &mdash; T.G. Gallagher</div>
-  <div class="when">September 2025 &ndash; December 2025</div>
-  <p>Developed 13 custom C# automation workflows for Revit and Plant 3D, modeled air handling units and MEP systems from engineering drawings, and coordinated construction documentation across 20+ systems.</p>
-</div>
-
-<div class="job">
-  <div class="role">Head Lifeguard / Manager &mdash; American Pool</div>
-  <div class="when">2019 &ndash; 2025</div>
-  <p>Ran daily operations for an aquatic facility with 500+ visitors a day: safety inspections, water chemistry, emergency response, and a staff of guards.</p>
-</div>
-
-<hr>
-
-<p><a href="about.html">More about me</a> &nbsp;&middot;&nbsp; <a href="resume.pdf">Resume (PDF)</a></p>
-
-</div>
-
-<footer class="site">
-  <div class="wrap">
+<footer>
+  <span>&copy; 2026 Pearce O'Connor</span>
+  <span class="links">
     <a href="mailto:pearce.oconnor1@gmail.com">pearce.oconnor1@gmail.com</a>
     <a href="https://github.com/prizcewalloggen">GitHub</a>
-    <span>LinkedIn: Pearce O'Connor</span>
-  </div>
+    <a href="resume.pdf">Resume</a>
+  </span>
 </footer>
 
+</div>
 </body>
 </html>

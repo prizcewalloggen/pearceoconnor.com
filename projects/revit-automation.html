@@ -3,46 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Revit &amp; Navisworks automation &mdash; Pearce O'Connor</title>
+<title>Revit &amp; Navisworks automation, Pearce O'Connor</title>
 <meta name="description" content="Custom C# plugins and automation workflows for Revit and Navisworks, built during a BIM co-op at T.G. Gallagher.">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div class="page">
 
-<header class="site">
-  <div class="wrap">
-    <a class="site-name" href="../index.html">Pearce O'Connor</a>
-    <nav>
-      <a href="../projects.html">Projects</a>
-      <a href="../about.html">About</a>
-    </nav>
-  </div>
+<header class="site-head">
+  <a class="name" href="../index.html">Pearce O'Connor</a>
+  <nav>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../about.html">About</a>
+    <a href="../resume.pdf">Resume</a>
+  </nav>
 </header>
 
-<div class="wrap">
+<section class="article-head">
+  <a class="label" href="../projects.html">&larr; Projects</a>
+  <h1>Revit &amp; Navisworks automation</h1>
+</section>
 
-<a class="back" href="../projects.html">&larr; Projects</a>
+<div class="article-layout">
+  <aside>
+    <dl>
+      <dt>Context</dt>
+      <dd>BIM co-op, T.G. Gallagher</dd>
+      <dt>Tools</dt>
+      <dd>C#, Revit API, Dynamo, Navisworks</dd>
+      <dt>Year</dt>
+      <dd>2025</dd>
+    </dl>
+  </aside>
 
-<h1>Revit &amp; Navisworks automation</h1>
-<p class="sub">C# &middot; Revit API &middot; T.G. Gallagher co-op</p>
-
+  <div class="prose">
 <p>Construction modeling involves a shocking amount of repetitive clicking. Renaming hundreds of elements to match a convention. Checking views against a checklist before issuing drawings. Exporting the same set of sheets, the same way, every week. Everyone on the team knew these tasks were automatable; nobody had the time to automate them.</p>
 
-<p>That became a big part of my co-op. Over four months I built 13 custom C# workflows and plugins for Revit and Navisworks &mdash; small tools, each aimed at one annoying repetitive job. Some were Revit API add-ins written in Visual Studio; others were Dynamo scripts for the quicker wins. Nothing glamorous. But each one took a task that ate an hour of someone's week and turned it into a button press.</p>
+<p>That became a big part of my co-op. Over four months I built 13 custom C# workflows and plugins for Revit and Navisworks. Small tools, each aimed at one annoying repetitive job. Some were Revit API add-ins written in Visual Studio; others were Dynamo scripts for the quicker wins. Nothing glamorous. But each one took a task that ate an hour of someone's week and turned it into a button press.</p>
 
-<p>A few patterns kept showing up. First, the best automation targets are the tasks people describe as "it only takes a minute" &mdash; because they do it forty times. Second, a tool nobody trusts is worse than no tool: I learned to make each workflow show its work, log what it changed, and never silently modify a model. Third, adoption is the whole game. The fanciest plugin in the world is useless if it lives on one person's machine, so I documented everything and got the tools onto the team's machines, not just mine.</p>
+<p>A few patterns kept showing up. First, the best automation targets are the tasks people describe as "it only takes a minute," because they do it forty times. Second, a tool nobody trusts is worse than no tool: I learned to make each workflow show its work, log what it changed, and never silently modify a model. Third, adoption is the whole game. The fanciest plugin in the world is useless if it lives on one person's machine, so I documented everything and got the tools onto the team's machines, not just mine.</p>
 
-<p>This is the work that pulled me toward the software side of mechanical engineering. Buildings are physical, but the process of designing and coordinating them is mostly information &mdash; and information problems are solvable.</p>
-
+<p>This is the work that pulled me toward the software side of mechanical engineering. Buildings are physical, but the process of designing and coordinating them is mostly information, and information problems are solvable.</p>
+  </div>
 </div>
 
-<footer class="site">
-  <div class="wrap">
+<nav class="next">
+  <a href="rov-capstone.html">&larr; Underwater inspection ROV</a>
+  <a href="air-handler-modeling.html">Air handler modeling &rarr;</a>
+</nav>
+
+<footer>
+  <span>&copy; 2026 Pearce O'Connor</span>
+  <span class="links">
     <a href="mailto:pearce.oconnor1@gmail.com">pearce.oconnor1@gmail.com</a>
     <a href="https://github.com/prizcewalloggen">GitHub</a>
-    <span>LinkedIn: Pearce O'Connor</span>
-  </div>
+    <a href="../resume.pdf">Resume</a>
+  </span>
 </footer>
 
+</div>
 </body>
 </html>

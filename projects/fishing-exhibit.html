@@ -3,63 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sustainable fishing exhibit &mdash; Pearce O'Connor</title>
+<title>Sustainable fishing exhibit, Pearce O'Connor</title>
 <meta name="description" content="An interactive robotic-arm museum exhibit about sustainable fishing, built for Northeastern's Cornerstone engineering design course.">
 <link rel="stylesheet" href="../style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="../js/viewer.js"></script>
 </head>
 <body>
+<div class="page">
 
-<header class="site">
-  <div class="wrap">
-    <a class="site-name" href="../index.html">Pearce O'Connor</a>
-    <nav>
-      <a href="../projects.html">Projects</a>
-      <a href="../about.html">About</a>
-    </nav>
-  </div>
+<header class="site-head">
+  <a class="name" href="../index.html">Pearce O'Connor</a>
+  <nav>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../about.html">About</a>
+    <a href="../resume.pdf">Resume</a>
+  </nav>
 </header>
 
-<div class="wrap">
+<section class="article-head">
+  <a class="label" href="../projects.html">&larr; Projects</a>
+  <h1>Sustainable fishing exhibit</h1>
+</section>
 
-<a class="back" href="../projects.html">&larr; Projects</a>
+<div class="article-media">
+  <div class="viewer wide" data-model="../models/exhibit-arm.glb" data-angle="32">
+    <span class="viewer-status">Loading model</span>
+    <span class="viewer-hint">Drag to rotate. Click, then scroll to zoom.</span>
+    <div class="viewer-tools"><button data-action="reset">Reset</button><button data-action="full">Full screen</button></div>
+  </div>
+</div>
+<div class="article-layout">
+  <aside>
+    <dl>
+      <dt>Context</dt>
+      <dd>Cornerstone of Engineering, Northeastern</dd>
+      <dt>Tools</dt>
+      <dd>SolidWorks, servos</dd>
+    </dl>
+  </aside>
 
-<h1>Sustainable fishing exhibit</h1>
-<p class="sub">SolidWorks &middot; Mechatronics &middot; Northeastern Cornerstone design course</p>
-
-<p>For my first-year engineering design course, my team was challenged to build an interactive museum exhibit that would teach visitors &mdash; mostly kids &mdash; about sustainable fishing. The goal was to take a complicated environmental topic and make it approachable: scientifically honest, but fun enough that a ten-year-old would actually stop and play with it.</p>
+  <div class="prose">
+<p>For my first-year engineering design course, my team was challenged to build an interactive museum exhibit that would teach visitors (mostly kids) about sustainable fishing. The goal was to take a complicated environmental topic and make it approachable: scientifically honest, but fun enough that a ten-year-old would actually stop and play with it.</p>
 
 <p>We designed and built a robotic arm that simulated fishing scenarios to demonstrate sustainable practices. I worked on integrating the servos that drove the arm's movement and coordinated with teammates on the electronics and programming.</p>
 
-<figure>
+<figure class="inline">
   <img src="../images/fishing-1.png" alt="The robotic arm exhibit">
   <figcaption>The exhibit: a robotic arm simulating fishing scenarios.</figcaption>
 </figure>
 
 <p>The honest version: the hardware fought us the whole way. The servos couldn't handle extended operation and several burned out during testing. We had a structural problem where the base servo broke, so the arm wobbled and sometimes tipped over. The exhibit needed constant maintenance to stay running. We had to balance ambitious design goals against our budget and timeline, and the compromises we made on component quality came back to bite us.</p>
 
-<figure>
+<figure class="inline">
   <img src="../images/fishing-2.png" alt="Detail of the arm mechanism">
-  <figcaption>Up close with the arm mechanism &mdash; and its temperamental servos.</figcaption>
+  <figcaption>Up close with the arm mechanism and its temperamental servos.</figcaption>
 </figure>
 
-<p>But here's the thing: where it mattered, it worked. During public exhibitions we collected feedback from visitors &mdash; average fun rating 4.64 out of 5, average complexity rating 1.27 out of 5 (1 meaning simple and easy to understand). Kids got it. People forgave the occasional malfunction because the core idea landed.</p>
+<p>But here's the thing: where it mattered, it worked. During public exhibitions we collected feedback from visitors: average fun rating 4.64 out of 5, average complexity rating 1.27 out of 5 (1 meaning simple and easy to understand). Kids got it. People forgave the occasional malfunction because the core idea landed.</p>
 
-<figure>
+<figure class="inline">
   <img src="../images/fishing-3.png" alt="Visitors interacting with the exhibit">
   <figcaption>Doing the thing it was built for.</figcaption>
 </figure>
 
 <p>Two lessons stuck with me. First: user experience can matter more than technical perfection. Second, and the one I think about more: design for reliability from the start instead of patching it later. We learned that one the expensive way, one burned-out servo at a time.</p>
-
+  </div>
 </div>
 
-<footer class="site">
-  <div class="wrap">
+<nav class="next">
+  <a href="symon-sign.html">&larr; Symon LED sign</a>
+  <a href="rov-capstone.html">Underwater inspection ROV &rarr;</a>
+</nav>
+
+<footer>
+  <span>&copy; 2026 Pearce O'Connor</span>
+  <span class="links">
     <a href="mailto:pearce.oconnor1@gmail.com">pearce.oconnor1@gmail.com</a>
     <a href="https://github.com/prizcewalloggen">GitHub</a>
-    <span>LinkedIn: Pearce O'Connor</span>
-  </div>
+    <a href="../resume.pdf">Resume</a>
+  </span>
 </footer>
 
+</div>
 </body>
 </html>

@@ -3,59 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Projects &mdash; Pearce O'Connor</title>
-<meta name="description" content="Projects by Pearce O'Connor: BIM automation, Revit modeling, Plant 3D, and a sustainable fishing museum exhibit.">
+<title>Projects, Pearce O'Connor</title>
+<meta name="description" content="Projects by Pearce O'Connor: co-op work, school design projects, and personal hardware and software builds.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="page">
 
-<header class="site">
-  <div class="wrap">
-    <a class="site-name" href="index.html">Pearce O'Connor</a>
-    <nav>
-      <a href="projects.html">Projects</a>
-      <a href="about.html">About</a>
-    </nav>
-  </div>
+<header class="site-head">
+  <a class="name" href="index.html">Pearce O'Connor</a>
+  <nav>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="about.html">About</a>
+    <a href="resume.pdf">Resume</a>
+  </nav>
 </header>
 
-<div class="wrap">
+<section class="article-head">
+  <span class="label">Projects</span>
+  <h1>Things I've designed and built.</h1>
+  <p class="meta">Mostly mechanical systems and the software that documents them. Some just for fun.</p>
+</section>
 
-<h1>Projects</h1>
-<p class="sub">Things I've designed and built, mostly at the intersection of mechanical systems and the software that documents them.</p>
+<section class="section" style="padding-top:0">
+  <h2>School</h2>
+  <ul class="work-list">
+    <li>
+      <a class="title" href="projects/rov-capstone.html">Underwater inspection ROV</a>
+      <span class="desc">A low-cost ROV for inspecting offshore wind turbine foundations. Hybrid Team 6, advised by Prof. Yingzi Lin.</span>
+      <span class="tag">Senior capstone</span>
+      <span class="year">2026&ndash;27</span>
+    </li>
+    <li>
+      <a class="title" href="projects/fishing-exhibit.html">Sustainable fishing exhibit</a>
+      <span class="desc">An interactive robotic-arm exhibit that teaches kids about sustainable fishing. Fun rating 4.64/5.</span>
+      <span class="tag">SolidWorks, mechatronics</span>
+      <span class="year"></span>
+    </li>
+  </ul>
+</section>
 
-<ul class="work">
-  <li>
-    <a class="title" href="projects/air-handler-modeling.html">Air handler modeling</a>
-    <p class="meta">Revit &middot; T.G. Gallagher co-op</p>
-    <p>Modeled air handling units in 3D straight from 2D engineering submittals, so coordination happened before equipment was ordered instead of during installation.</p>
-  </li>
-  <li>
-    <a class="title" href="projects/plant-3d-catalog.html">Plant 3D specs &amp; catalogs</a>
-    <p class="meta">Plant 3D &middot; T.G. Gallagher co-op</p>
-    <p>Built custom piping specs and part catalogs for refrigeration systems using our real suppliers' components. Wrong orders and guesswork went down; it became the standard on later projects.</p>
-  </li>
-  <li>
-    <a class="title" href="projects/revit-automation.html">Revit &amp; Navisworks automation</a>
-    <p class="meta">C# &middot; Revit API &middot; T.G. Gallagher co-op</p>
-    <p>Thirteen custom workflows and plugins that automated the repetitive parts of BIM coordination &mdash; the kind of tasks everyone hates doing by hand.</p>
-  </li>
-  <li>
-    <a class="title" href="projects/fishing-exhibit.html">Sustainable fishing exhibit</a>
-    <p class="meta">SolidWorks &middot; Mechatronics &middot; Northeastern Cornerstone</p>
-    <p>An interactive museum exhibit &mdash; a robotic arm simulating fishing scenarios &mdash; built to teach kids about sustainable fishing. Fun rating 4.64/5; servo survival rate considerably lower.</p>
-  </li>
-</ul>
+<section class="section">
+  <h2>Co-op, T.G. Gallagher</h2>
+  <ul class="work-list">
+    <li>
+      <a class="title" href="projects/revit-automation.html">Revit &amp; Navisworks automation</a>
+      <span class="desc">13 custom workflows and plugins for the repetitive parts of BIM coordination.</span>
+      <span class="tag">C#, Revit API, Dynamo</span>
+      <span class="year">2025</span>
+    </li>
+    <li>
+      <a class="title" href="projects/air-handler-modeling.html">Air handler modeling</a>
+      <span class="desc">Accurate 3D families from 2D submittals, so coordination happened before equipment was ordered.</span>
+      <span class="tag">Revit</span>
+      <span class="year">2025</span>
+    </li>
+    <li>
+      <a class="title" href="projects/plant-3d-catalog.html">Plant 3D specs &amp; catalogs</a>
+      <span class="desc">Custom refrigeration piping specs with our real suppliers' parts. Fewer wrong orders.</span>
+      <span class="tag">Plant 3D</span>
+      <span class="year">2025</span>
+    </li>
+  </ul>
+</section>
 
-</div>
+<section class="section">
+  <h2>Personal</h2>
+  <ul class="work-list">
+    <li>
+      <a class="title" href="projects/symon-sign.html">Symon LED sign</a>
+      <span class="desc">Brought a salvaged Symon NetLite II back to life by reverse-engineering its protocol.</span>
+      <span class="tag">Reverse engineering</span>
+      <span class="year">2026</span>
+    </li>
+    <li>
+      <a class="title" href="projects/symon-sign.html#framehunt">Framehunt</a>
+      <span class="desc">A browser-based protocol frame analyzer with a brute-force checksum solver. Built for the sign.</span>
+      <span class="tag">JavaScript</span>
+      <span class="year">2026</span>
+    </li>
+    <li>
+      <span class="title">ADS-B radar</span>
+      <span class="desc">A live aircraft radar in the browser with a PPI scope look. Pulls from volunteer ADS-B feeds.</span>
+      <span class="tag">JavaScript</span>
+      <span class="year">2026</span>
+    </li>
+    <li>
+      <span class="title">PIPE3D</span>
+      <span class="desc">A game in Unity. In progress.</span>
+      <span class="tag">Unity, C#</span>
+      <span class="year"></span>
+    </li>
+    <li>
+      <span class="title">Flipper Zero apps</span>
+      <span class="desc">Apps written in C for the Flipper Zero, including NFC tools.</span>
+      <span class="tag">C, embedded</span>
+      <span class="year"></span>
+    </li>
+  </ul>
+</section>
 
-<footer class="site">
-  <div class="wrap">
+<footer>
+  <span>&copy; 2026 Pearce O'Connor</span>
+  <span class="links">
     <a href="mailto:pearce.oconnor1@gmail.com">pearce.oconnor1@gmail.com</a>
     <a href="https://github.com/prizcewalloggen">GitHub</a>
-    <span>LinkedIn: Pearce O'Connor</span>
-  </div>
+    <a href="resume.pdf">Resume</a>
+  </span>
 </footer>
 
+</div>
 </body>
 </html>

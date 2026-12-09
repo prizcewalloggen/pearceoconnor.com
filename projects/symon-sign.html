@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symon LED sign, Pearce O'Connor</title>
+<meta name="description" content="Reverse-engineering the undocumented protocol of a salvaged Symon NetLite II LED sign, plus Framehunt, a checksum-solving frame analyzer.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+
+<header class="site-head">
+  <a class="name" href="../index.html">Pearce O'Connor</a>
+  <nav>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../about.html">About</a>
+    <a href="../resume.pdf">Resume</a>
+  </nav>
+</header>
+
+<section class="article-head">
+  <a class="label" href="../projects.html">&larr; Projects</a>
+  <h1>Symon LED sign</h1>
+</section>
+
+<div class="article-layout">
+  <aside>
+    <dl>
+      <dt>Context</dt>
+      <dd>Personal project</dd>
+      <dt>Tools</dt>
+      <dd>Protocol analysis, JavaScript</dd>
+      <dt>Year</dt>
+      <dd>2026</dd>
+    </dl>
+  </aside>
+
+  <div class="prose">
+<p>I picked up a salvaged Symon NetLite II LED sign. The protocol it speaks is proprietary and undocumented, so to make it display anything, I had to reverse-engineer that protocol myself.</p>
+
+<p>Once I understood enough of it, I wrote display software from scratch. The sign now runs a live clock and stats dashboard.</p>
+
+<h2 id="framehunt">Framehunt</h2>
+
+<p>Working out the frame checksum by hand was going nowhere, so I built Framehunt, a browser-based protocol frame analyzer. Its brute-force solver tries around 14,000 combinations of checksum algorithm, byte range, and position to find the one that fits.</p>
+
+<p>I built it to keep. The next undocumented device I run into goes through the same tool.</p>
+  </div>
+</div>
+
+<nav class="next">
+  <a href="plant-3d-catalog.html">&larr; Plant 3D specs &amp; catalogs</a>
+  <a href="fishing-exhibit.html">Sustainable fishing exhibit &rarr;</a>
+</nav>
+
+<footer>
+  <span>&copy; 2026 Pearce O'Connor</span>
+  <span class="links">
+    <a href="mailto:pearce.oconnor1@gmail.com">pearce.oconnor1@gmail.com</a>
+    <a href="https://github.com/prizcewalloggen">GitHub</a>
+    <a href="../resume.pdf">Resume</a>
+  </span>
+</footer>
+
+</div>
+</body>
+</html>
