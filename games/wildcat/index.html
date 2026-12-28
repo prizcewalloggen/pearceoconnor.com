@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wildcat oil field</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+<div id="wet"></div>
+<div id="hud">
+  <canvas id="compass" width="720" height="80"></canvas>
+  <div id="marks"></div><div id="goal"></div><div id="toasts" role="status"></div>
+  <div id="cross"></div><div id="prompt"></div><div id="note" role="status"></div>
+  <div id="feed"></div><div id="craft"><span></span><u><i></i></u></div><div id="jet"><i></i></div>
+  <div id="tool"></div><div id="hot"></div>
+  <div id="stat"><div id="depth"></div><div id="mw"></div></div>
+  <div id="help"><kbd>Q</kbd> Build <kbd>Tab</kbd> Craft <kbd>V</kbd> Scan <kbd>F</kbd> Dismantle</div>
+</div>
+<div id="panel" role="dialog" aria-label="Game panel"><div id="panelin"></div></div>
+<main id="title">
+  <div id="intro">
+    <h1>Wildcat</h1>
+    <p>The oil is down there. Dig to it, pump it up, and build the factory that turns it into everything else.</p>
+    <div id="loading"><span id="load">Loading the 3D engine</span><u><i id="bar"></i></u></div>
+    <div id="btns"><button id="cont" class="go" hidden>Continue</button><button id="play" class="go">Start digging</button></div>
+    <p id="phone">This game needs a keyboard and mouse.</p>
+  </div>
+  <div id="keys"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script src="js/hooks.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/pbr.js"></script>
+<script src="js/data.js"></script>
+<script src="js/world.js"></script>
+<script src="js/caves.js"></script>
+<script src="js/supply.js"></script>
+<script src="js/models.js"></script>
+<script src="js/props.js"></script>
+<script src="js/items.js"></script>
+<script src="js/factory.js"></script>
+<script src="js/fluids.js"></script>
+<script src="js/logistics.js"></script>
+<script src="js/player.js"></script>
+<script src="js/place.js"></script>
+<script src="js/vehicle.js"></script>
+<script src="js/render.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/nature.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/music.js"></script>
+<script src="js/save.js"></script>
+<script src="js/batch.js"></script>
+<script src="js/thumbs.js"></script>
+<script src="js/contracts.js"></script>
+<script src="js/post.js"></script>
+<script src="js/main.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/map.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/input.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>

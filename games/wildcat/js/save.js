@@ -1,0 +1,10 @@
+// Saving and loading.
+// ---- saving
+const KEY='wildcat-save-1',STRIP=new Set(['vis','pts','cl','len','boxes','pn','fn','cap','an','li','gl','lv','fm','pow','act','busy','why','wn']);
+const heavy=v=>!!v&&typeof v==='object'&&(v.isObject3D||v.isMaterial||v.isBufferGeometry||(Array.isArray(v)&&v.length>0&&heavy(v[0]))); // meshes never go in a save
+function save(){if(mode==='title')return false;netsDirty=true;rebuildNets();const x={};fire('save',x);const o={v:3,x,game,un:[...unlocked],ed:packEdits(),pk:POCKETS.map(p=>p.open?1:0),tr:trees.filter(t=>t.gone).map(t=>t.i),pl:[pl.x,pl.y,pl.z,pl.yaw,pl.pitch],b:blds.map(b=>Object.fromEntries(Object.entries(b).filter(([k,v])=>!STRIP.has(k)&&!heavy(v))))};try{localStorage.setItem(KEY,JSON.stringify(o));return true}catch(e){return false}}
+const hasSave=()=>{try{return!!localStorage.getItem(KEY)}catch(e){return false}};
+let loading=false; // true while buildings are being restored, so 'build' hooks can stay quiet
+function load(){loading=true;try{const raw=localStorage.getItem(KEY);let o;try{o=JSON.parse(raw);if(!o.game||!o.b||!o.pl)throw new Error('save is incomplete')}catch(e){keepBad(raw);e.clean=true;throw e}try{restore(o)}catch(e){keepBad(raw);throw e}}finally{loading=false}}
+const keepBad=raw=>{try{localStorage.setItem(KEY+'.bak',raw)}catch(e){}}; // an unreadable save is set aside, never overwritten
+function restore(o){if((o.v||1)<3&&typeof migrateItems==='function')migrateItems(o);Object.assign(game,o.game);if(game.done&&o.v<2)game.ended=true;o.un.forEach(u=>unlocked.add(u));unpackEdits(o.ed);o.pk.forEach((v,i)=>{if(v){POCKETS[i].open=true;showOil(POCKETS[i])}});o.tr.forEach(i=>{if(trees[i]){trees[i].gone=1;setTree(trees[i])}});[pl.x,pl.y,pl.z,pl.yaw,pl.pitch]=o.pl;o.b.sort((a,b)=>(BUILD[a.type].link?1:0)-(BUILD[b.type].link?1:0));for(const b of o.b)addB(b);if(game.done)for(const b of blds)if(b.type==='terminal'&&!b.launch)b.done=true;for(const b of blds)nextId=Math.max(nextId,b.id+1);for(const k of edited)dirty.add(k);resettle();fire('load',o.x||{},o.v)}
