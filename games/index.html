@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Unlisted: reached by URL only. Do not link to it from the rest of the site. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Games, Pearce O'Connor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+<style>
+.games-head { padding: clamp(32px, 5vw, 64px) 0 clamp(24px, 3vw, 40px); }
+.games-head h1 { font-size: clamp(32px, 4.4vw, 58px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 400; margin: 0; }
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 32px; }
+.shot { display: block; background: var(--panel); aspect-ratio: 8 / 5; overflow: hidden; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+.game-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0 6px; }
+.game-top h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 400; margin: 0; }
+.play { background: var(--ink); color: var(--bg); padding: 9px 20px; font-size: 15px; white-space: nowrap; }
+.play:hover { background: #3a3a38; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.game p { margin: 0; color: #4a4a46; font-size: 15px; max-width: 60ch; }
+.now { display: flex; justify-content: space-between; gap: 16px; margin-top: 22px; font-size: 15px; }
+.now span:last-child { color: #65645f; white-space: nowrap; }
+.bar { height: 4px; background: var(--line); margin: 8px 0 6px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--ink); }
+.stats { margin: 0; }
+.stats div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.stats dt { color: #65645f; }
+.stats dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.runs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.runs li { display: grid; grid-template-columns: 2fr 1fr 1.4fr 1fr; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.runs li span:nth-child(n+2) { color: #65645f; }
+.runs li span:last-child { text-align: right; }
+.saves { color: #65645f; font-size: 15px; max-width: 64ch; margin: 40px 0 0; }
+@media (max-width: 760px) {
+  .games { grid-template-columns: 1fr; }
+  .runs li { grid-template-columns: 1fr auto; gap: 2px 18px; }
+  .runs li span:nth-child(even) { text-align: right; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="site-head">
+  <a class="name" href="../index.html">Pearce O'Connor</a>
+  <nav>
+    <a href="../projects.html">Projects</a>
+    <a href="../about.html">About</a>
+    <a href="../resume.pdf">Resume</a>
+  </nav>
+</header>
+
+<main>
+<div class="games-head"><h1>Games</h1></div>
+
+<div class="games">
+  <article class="game" id="saltern">
+    <a class="shot" href="saltern/" tabindex="-1" aria-hidden="true"><img src="img/saltern.webp" alt="" width="1000" height="625"></a>
+    <div class="game-top"><h2>Saltern</h2><a class="play" href="saltern/" aria-label="Play Saltern">Play</a></div>
+    <p>Tower defense on a salt works. Keep the creatures out for 20 tides. Works on phones, tablets and computers.</p>
+    <div class="now"><span>Not started</span><span></span></div>
+    <div class="bar"><i></i></div>
+    <dl class="stats"></dl>
+  </article>
+
+  <article class="game" id="wildcat">
+    <a class="shot" href="wildcat/" tabindex="-1" aria-hidden="true"><img src="img/wildcat.webp" alt="" width="1000" height="625"></a>
+    <div class="game-top"><h2>Wildcat</h2><a class="play" href="wildcat/" aria-label="Play Wildcat">Play</a></div>
+    <p>Dig for oil, pump it up, and build the factory that turns it into everything else. Needs a keyboard and mouse.</p>
+    <div class="now"><span>Not started</span><span></span></div>
+    <div class="bar"><i></i></div>
+    <dl class="stats"></dl>
+  </article>
+</div>
+
+<section class="section" id="recent" hidden>
+  <h2>Recent Saltern runs</h2>
+  <ul class="runs"></ul>
+</section>
+
+<p class="saves">Progress comes from the saves in this browser, so another device or browser will show its own.</p>
+</main>
+
+<footer>
+  <span>&copy; 2026 Pearce O'Connor</span>
+</footer>
+
+</div>
+<script>
+// Reads each game's save from localStorage. It never writes to them.
+// To add a game: copy an <article>, then add a function to GAMES that returns
+// { now, of, part (0 to 1), stats: [[label, value], ...] }.
+const FOREMEN = { tarrant: 'Wil Tarrant', okafor: 'Ada Okafor', pellew: 'Mags Pellew', brandt: 'Jonas Brandt', silva: 'Inês Silva', lund: 'Pim and Oskar Lund', vane: 'Beatrix Vane', calloway: 'Ruth Calloway', frostick: 'Nell Frostick', reck: 'Tobias Reck', harker: 'Dov Harker', mori: 'Hana Mori' };
+const LEVELS = { neap: 'Easy', spring: 'Normal', king: 'Hard', black: 'Impossible' };
+const MILESTONES = ['First pipe', 'Run a line', 'Break ground', 'Black gold', 'Assembly line', 'Split the barrel', 'Paved road', 'Blasting licence', 'Jetpack', 'Fast lines', 'Deep drilling', 'Open the sky route'];
+const TIDES = 20, SHIPMENTS = 3;
+
+const read = key => { try { const v = JSON.parse(localStorage.getItem(key)); return v && typeof v === 'object' ? v : null; } catch { return null; } };
+const num = v => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
+const list = v => Array.isArray(v) ? v : [];
+const fmt = n => n.toLocaleString();
+const playtime = s => { const m = Math.floor(num(s) / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+
+const GAMES = {
+  saltern() {
+    const p = read('saltern.profile') || {}, run = read('saltern.run');
+    const runs = num(p.runs), best = num(p.bestTide);
+    const wins = Object.values(p.wins || {}).reduce((a, n) => a + num(n), 0);
+    const tide = run ? num(run.tide) : best;
+    return {
+      now: run ? 'Run in progress' : runs ? 'Best run' : 'Not started',
+      of: run || runs ? (tide > TIDES ? 'Tide ' + tide : 'Tide ' + tide + ' of ' + TIDES) : '',
+      part: tide / TIDES,
+      stats: [['Best tide', best || 'None yet'], ['Runs finished', fmt(runs)], ['Wins', fmt(wins)], ['Creatures killed', fmt(num(p.kills))]],
+    };
+  },
+  wildcat() {
+    const s = read('wildcat-save-1'), g = s && s.game || {};
+    const mile = Math.min(num(g.mile), MILESTONES.length), ship = g.done ? SHIPMENTS : Math.min(num(g.ship), SHIPMENTS);
+    return {
+      now: !s ? 'Not started' : g.done ? 'Sky route open' : mile < MILESTONES.length ? 'Working on: ' + MILESTONES[mile] : 'Filling the airship',
+      of: s ? mile + ' of ' + MILESTONES.length + ' milestones' : '',
+      part: (mile + ship) / (MILESTONES.length + SHIPMENTS),
+      stats: [['Time played', s ? playtime(g.played) : 'None yet'], ['Milestones', mile + ' of ' + MILESTONES.length], ['Shipments flown', ship + ' of ' + SHIPMENTS], ['Things built', fmt(list(s && s.b).length)]],
+    };
+  },
+};
+
+const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+
+function draw() {
+  for (const id in GAMES) {
+    const card = document.getElementById(id), d = GAMES[id](), now = card.querySelectorAll('.now span');
+    now[0].textContent = d.now;
+    now[1].textContent = d.of;
+    card.querySelector('.bar i').style.width = Math.min(1, d.part) * 100 + '%';
+    card.querySelector('.stats').replaceChildren(...d.stats.map(([k, v]) => { const row = document.createElement('div'); row.append(el('dt', k), el('dd', v)); return row; }));
+  }
+  const runs = list((read('saltern.profile') || {}).history).filter(r => r && typeof r === 'object').slice(-5).reverse();
+  document.getElementById('recent').hidden = !runs.length;
+  document.querySelector('.runs').replaceChildren(...runs.map(r => {
+    const li = document.createElement('li');
+    const when = Number.isFinite(r.at) ? new Date(r.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : String(r.date || '');
+    li.append(el('span', FOREMEN[r.foreman] || String(r.foreman || '')), el('span', LEVELS[r.difficulty] || ''), el('span', r.won ? 'Won, tide ' + num(r.tide) : 'Lost on tide ' + num(r.tide)), el('span', when));
+    return li;
+  }));
+}
+draw();
+addEventListener('pageshow', draw);   // coming back from a game
+addEventListener('storage', draw);    // a game saving in another tab
+</script>
+</body>
+</html>
